@@ -3,7 +3,7 @@
  * files and leaves every game folder alone. */
 'use strict';
 
-var CACHE_NAME = 'games-home-v1';
+var CACHE_NAME = 'games-home-v2';
 var ASSETS = [
   '/',
   '/index.html',
@@ -18,10 +18,24 @@ function isOurs(pathname) {
   return pathname === '/' || pathname === '/index.html' || pathname === '/manifest.webmanifest' || pathname.indexOf('/icons/') === 0;
 }
 
+/* GitHub Pages tells browsers to keep files for ten minutes. Always ask the
+ * server again (a cheap 304 when nothing changed) so a new build is never
+ * hidden behind a stale HTTP cache. */
+function freshFetch(url) {
+  return fetch(url, { cache: 'no-cache', credentials: 'same-origin' });
+}
+
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(ASSETS); })
+      .then(function (cache) {
+        return Promise.all(ASSETS.map(function (url) {
+          return freshFetch(url).then(function (res) {
+            if (!res || !res.ok) throw new Error('precache failed: ' + url);
+            return cache.put(url, res);
+          });
+        }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -47,7 +61,7 @@ self.addEventListener('fetch', function (event) {
 });
 
 function networkFirst(req) {
-  var net = fetch(req).then(function (res) {
+  var net = freshFetch(req.url).then(function (res) {
     if (res && res.ok) {
       var copy = res.clone();
       caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
