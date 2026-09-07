@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Games">
+<meta name="theme-color" content="#0b0f2a">
+<meta name="format-detection" content="telephone=no">
+<title>Games</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: #0b0f2a; color: #e8f0ff;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+  body {
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.9) 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 62%, rgba(255,255,255,0.7) 50%, transparent 51%),
+      radial-gradient(2px 2px at 44% 30%, rgba(255,255,255,0.8) 50%, transparent 51%),
+      radial-gradient(1px 1px at 58% 78%, rgba(255,255,255,0.6) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 72% 12%, rgba(255,255,255,0.9) 50%, transparent 51%),
+      radial-gradient(1px 1px at 84% 48%, rgba(255,255,255,0.7) 50%, transparent 51%),
+      radial-gradient(2px 2px at 92% 84%, rgba(255,255,255,0.8) 50%, transparent 51%),
+      radial-gradient(1px 1px at 8% 88%, rgba(255,255,255,0.6) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 36% 92%, rgba(255,255,255,0.8) 50%, transparent 51%),
+      radial-gradient(1px 1px at 64% 52%, rgba(255,255,255,0.6) 50%, transparent 51%),
+      linear-gradient(180deg, #141a4a 0%, #0b0f2a 100%);
+    background-attachment: fixed;
+    padding: calc(env(safe-area-inset-top, 0px) + 24px) calc(env(safe-area-inset-right, 0px) + 20px)
+             calc(env(safe-area-inset-bottom, 0px) + 32px) calc(env(safe-area-inset-left, 0px) + 20px);
+    box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  h1 {
+    margin: 8px 0 24px; font-size: clamp(40px, 8vw, 72px); font-weight: 900; letter-spacing: 2px;
+    line-height: 1;
+  }
+  h1 span { display: inline-block; transform: rotate(-4deg); }
+  h1 span:nth-child(2n) { transform: rotate(4deg); }
+  .c1 { color: #ff5e7e; } .c2 { color: #ffd93d; } .c3 { color: #5df26b; } .c4 { color: #48c7ff; } .c5 { color: #c084fc; }
+  .grid {
+    display: grid; gap: 22px; width: 100%; max-width: 980px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+  .tile {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 18px 16px 20px; border-radius: 28px; text-decoration: none; color: #e8f0ff;
+    background: rgba(255,255,255,0.06); border: 3px solid var(--c, #48c7ff);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 0 0 0 var(--c);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .tile:active { transform: scale(0.96); box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 0 24px 2px var(--c); }
+  .tile svg { width: 100%; max-width: 260px; height: auto; border-radius: 20px; display: block; }
+  .tile .name { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--c); }
+  .soon { opacity: 0.45; pointer-events: none; }
+  .foot { margin-top: 28px; font-size: 12px; opacity: 0.35; }
+</style>
+</head>
+<body>
+
+<h1>
+  <span class="c1">G</span><span class="c2">A</span><span class="c3">M</span><span class="c4">E</span><span class="c5">S</span>
+</h1>
+
+<div class="grid">
+
+  <a class="tile" href="/alien-blast/" style="--c:#48c7ff" aria-label="AlienBlast">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1c246a"/><stop offset="1" stop-color="#0b0f2a"/>
+        </linearGradient>
+      </defs>
+      <rect width="200" height="200" fill="url(#sky)"/>
+      <g fill="#fff">
+        <circle cx="24" cy="28" r="2.2"/><circle cx="60" cy="16" r="1.6"/><circle cx="176" cy="124" r="2"/>
+        <circle cx="32" cy="144" r="1.8"/><circle cx="180" cy="32" r="1.4"/><circle cx="140" cy="180" r="2.2"/>
+        <circle cx="16" cy="90" r="1.4"/><circle cx="188" cy="84" r="1.6"/><circle cx="72" cy="184" r="1.6"/>
+      </g>
+      <circle cx="154" cy="50" r="20" fill="#5df26b"/>
+      <circle cx="148" cy="47" r="5" fill="#fff"/><circle cx="160" cy="47" r="5" fill="#fff"/>
+      <circle cx="149" cy="48" r="2.4" fill="#1a1a2e"/><circle cx="161" cy="48" r="2.4" fill="#1a1a2e"/>
+      <polygon points="86,132 114,132 100,172" fill="#ffa032"/>
+      <polygon points="93,132 107,132 100,156" fill="#fff0aa"/>
+      <polygon points="100,40 56,140 100,120 144,140" fill="#e9f3ff"/>
+      <polygon points="100,72 80,128 100,116 120,128" fill="#48c7ff"/>
+      <circle cx="100" cy="88" r="9" fill="#0e1a4a"/>
+    </svg>
+    <div class="name">ALIEN BLAST</div>
+  </a>
+
+  <a class="tile" href="/checkers/" style="--c:#ff5e7e" aria-label="Checkers">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="board" width="50" height="50" patternUnits="userSpaceOnUse">
+          <rect width="50" height="50" fill="#f3d9a4"/>
+          <rect width="25" height="25" fill="#7a4a2a"/>
+          <rect x="25" y="25" width="25" height="25" fill="#7a4a2a"/>
+        </pattern>
+      </defs>
+      <rect width="200" height="200" fill="url(#board)"/>
+      <g>
+        <circle cx="37.5" cy="12.5" r="9" fill="#c62828"/><circle cx="87.5" cy="12.5" r="9" fill="#c62828"/>
+        <circle cx="137.5" cy="12.5" r="9" fill="#c62828"/><circle cx="187.5" cy="12.5" r="9" fill="#c62828"/>
+        <circle cx="12.5" cy="37.5" r="9" fill="#c62828"/><circle cx="62.5" cy="37.5" r="9" fill="#c62828"/>
+        <circle cx="112.5" cy="37.5" r="9" fill="#c62828"/><circle cx="162.5" cy="37.5" r="9" fill="#c62828"/>
+        <circle cx="37.5" cy="62.5" r="9" fill="#c62828"/><circle cx="137.5" cy="62.5" r="9" fill="#c62828"/>
+        <circle cx="12.5" cy="187.5" r="9" fill="#1f1f2e"/><circle cx="62.5" cy="187.5" r="9" fill="#1f1f2e"/>
+        <circle cx="112.5" cy="187.5" r="9" fill="#1f1f2e"/><circle cx="162.5" cy="187.5" r="9" fill="#1f1f2e"/>
+        <circle cx="37.5" cy="162.5" r="9" fill="#1f1f2e"/><circle cx="87.5" cy="162.5" r="9" fill="#1f1f2e"/>
+        <circle cx="137.5" cy="162.5" r="9" fill="#1f1f2e"/><circle cx="187.5" cy="162.5" r="9" fill="#1f1f2e"/>
+        <circle cx="62.5" cy="137.5" r="9" fill="#1f1f2e"/><circle cx="162.5" cy="137.5" r="9" fill="#1f1f2e"/>
+        <circle cx="87.5" cy="112.5" r="9" fill="#1f1f2e"/>
+        <circle cx="87.5" cy="112.5" r="4" fill="none" stroke="#ffd93d" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="name">CHECKERS</div>
+  </a>
+
+  <a class="tile" href="/ludo/" style="--c:#ffd93d" aria-label="Ludo">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="200" height="200" fill="#fffaf0"/>
+      <rect x="0" y="0" width="80" height="80" fill="#e53935"/>
+      <rect x="120" y="0" width="80" height="80" fill="#43a047"/>
+      <rect x="0" y="120" width="80" height="80" fill="#1e88e5"/>
+      <rect x="120" y="120" width="80" height="80" fill="#fdd835"/>
+      <rect x="14" y="14" width="52" height="52" rx="8" fill="#fffaf0"/>
+      <rect x="134" y="14" width="52" height="52" rx="8" fill="#fffaf0"/>
+      <rect x="14" y="134" width="52" height="52" rx="8" fill="#fffaf0"/>
+      <rect x="134" y="134" width="52" height="52" rx="8" fill="#fffaf0"/>
+      <g stroke="#d9d0c0" stroke-width="1.5" fill="none">
+        <rect x="80" y="0" width="40" height="80"/><rect x="80" y="120" width="40" height="80"/>
+        <rect x="0" y="80" width="80" height="40"/><rect x="120" y="80" width="80" height="40"/>
+        <line x1="93" y1="0" x2="93" y2="80"/><line x1="107" y1="0" x2="107" y2="80"/>
+        <line x1="93" y1="120" x2="93" y2="200"/><line x1="107" y1="120" x2="107" y2="200"/>
+        <line x1="0" y1="93" x2="80" y2="93"/><line x1="0" y1="107" x2="80" y2="107"/>
+        <line x1="120" y1="93" x2="200" y2="93"/><line x1="120" y1="107" x2="200" y2="107"/>
+      </g>
+      <polygon points="80,80 120,80 100,100" fill="#43a047"/>
+      <polygon points="120,80 120,120 100,100" fill="#fdd835"/>
+      <polygon points="120,120 80,120 100,100" fill="#1e88e5"/>
+      <polygon points="80,120 80,80 100,100" fill="#e53935"/>
+      <circle cx="30" cy="30" r="8" fill="#e53935" stroke="#fff" stroke-width="2"/>
+      <circle cx="50" cy="30" r="8" fill="#e53935" stroke="#fff" stroke-width="2"/>
+      <circle cx="30" cy="50" r="8" fill="#e53935" stroke="#fff" stroke-width="2"/>
+      <circle cx="150" cy="30" r="8" fill="#43a047" stroke="#fff" stroke-width="2"/>
+      <circle cx="170" cy="50" r="8" fill="#43a047" stroke="#fff" stroke-width="2"/>
+      <circle cx="30" cy="150" r="8" fill="#1e88e5" stroke="#fff" stroke-width="2"/>
+      <circle cx="50" cy="170" r="8" fill="#1e88e5" stroke="#fff" stroke-width="2"/>
+      <circle cx="170" cy="170" r="8" fill="#fdd835" stroke="#fff" stroke-width="2"/>
+      <circle cx="100" cy="46" r="7" fill="#e53935" stroke="#fff" stroke-width="2"/>
+      <circle cx="140" cy="100" r="7" fill="#1e88e5" stroke="#fff" stroke-width="2"/>
+    </svg>
+    <div class="name">LUDO</div>
+  </a>
+
+</div>
+
+<div class="foot">v1.0.0</div>
+
+<script>
+(function () {
+  'use strict';
+  if ('serviceWorker' in navigator) {
+    var host = location.hostname;
+    if (location.protocol === 'https:' || host === 'localhost' || host === '127.0.0.1') {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').then(function (reg) {
+          setInterval(function () { reg.update().catch(function () {}); }, 10 * 60 * 1000);
+        }).catch(function () {});
+      });
+    }
+  }
+  // came back from another app: make sure the page is current
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.getRegistration('/').then(function (reg) { if (reg) reg.update().catch(function () {}); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
