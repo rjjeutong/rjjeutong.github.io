@@ -11,6 +11,7 @@ Live at https://rjjeutong.github.io/
 | Tile | Lives at | Repo |
 | --- | --- | --- |
 | AlienBlast | /alien-blast/ | rjjeutong/alien-blast |
+| HopHop | /hop-hop/ | rjjeutong/hop-hop |
 | Checkers | /checkers/ | rjjeutong/checkers |
 | Ludo | /ludo/ | rjjeutong/ludo |
 
