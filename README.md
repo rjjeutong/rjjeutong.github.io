@@ -12,7 +12,6 @@ Live at https://rjjeutong.github.io/
 | --- | --- | --- |
 | AlienBlast | /alien-blast/ | rjjeutong/alien-blast |
 | HopHop | /hop-hop/ | rjjeutong/hop-hop |
-| Nomkin | /nomkin/ | rjjeutong/nomkin |
 | Checkers | /checkers/ | rjjeutong/checkers |
 | Ludo | /ludo/ | rjjeutong/ludo |
 
