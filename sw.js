@@ -1,9 +1,9 @@
-/* Games home page service worker. Bump CACHE_NAME on every deploy.
+﻿/* Games home page service worker. Bump CACHE_NAME on every deploy.
  * Scope is the whole site, so this worker only touches the home page's own
  * files and leaves every game folder alone. */
 'use strict';
 
-var CACHE_NAME = 'games-home-v4';
+var CACHE_NAME = 'games-home-v6';
 var ASSETS = [
   '/',
   '/index.html',
