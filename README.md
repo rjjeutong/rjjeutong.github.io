@@ -12,7 +12,7 @@ Live at https://rjjeutong.github.io/
 | --- | --- | --- |
 | AlienBlast | /alien-blast/ | rjjeutong/alien-blast |
 | HopHop | /hop-hop/ | rjjeutong/hop-hop |
-| Checkers | /checkers/ | rjjeutong/checkers |
+| Draughts (Checkers) | /checkers/ | rjjeutong/checkers |
 | Ludo | /ludo/ | rjjeutong/ludo |
 
 Each game is its own repo and its own GitHub Pages site. This repo is the
