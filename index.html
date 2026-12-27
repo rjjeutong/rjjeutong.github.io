@@ -64,11 +64,19 @@
   .tile .name { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--c); }
   .soon { opacity: 0.45; pointer-events: none; }
   .foot { margin-top: 28px; font-size: 12px; opacity: 0.35; }
+#langBtn {
+  position: fixed; top: 10px; right: 10px; z-index: 5;
+  font: inherit; font-size: 14px; font-weight: 700; color: #fff;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+#langBtn:active { transform: scale(0.96); }
 </style>
 </head>
 <body>
 
-<h1>
+<button id="langBtn" type="button" aria-label="Language">Fran&ccedil;ais</button>
+<h1 id="pageTitle">
   <span class="c1">G</span><span class="c2">A</span><span class="c3">M</span><span class="c4">E</span><span class="c5">S</span>
 </h1>
 
@@ -145,7 +153,7 @@
     <div class="name">WORD LAND</div>
   </a>
 
-  <a class="tile" href="/checkers/" style="--c:#ff5e7e" aria-label="Draughts">
+  <a class="tile" href="/checkers/" style="--c:#ff5e7e" aria-label="Draughts" data-fr-label="Jeu de dames">
     <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <pattern id="board" width="50" height="50" patternUnits="userSpaceOnUse">
@@ -170,7 +178,7 @@
         <circle cx="87.5" cy="112.5" r="4" fill="none" stroke="#ffd93d" stroke-width="2"/>
       </g>
     </svg>
-    <div class="name">DRAUGHTS</div>
+    <div class="name" data-fr="DAMES">DRAUGHTS</div>
   </a>
 
   <a class="tile" href="/ludo/" style="--c:#ffd93d" aria-label="Ludo">
@@ -212,9 +220,47 @@
 
 </div>
 
-<div class="foot">v1.2.2</div>
+<div class="foot">v1.3.0</div>
 
 <script>
+// French / English (2026-12-26). The choice is kept in localStorage 'pgh-lang' and the
+// games read the same key. With no choice yet, a browser set to French starts in French.
+(function () {
+  'use strict';
+  var KEY = 'pgh-lang', lang = 'en';
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === 'fr' || saved === 'en') lang = saved;
+    else if (/^fr/i.test(navigator.language || '')) lang = 'fr';
+  } catch (e) { if (/^fr/i.test(navigator.language || '')) lang = 'fr'; }
+  var btn = document.getElementById('langBtn');
+  function show() {
+    document.documentElement.lang = lang;
+    document.title = lang === 'fr' ? 'Jeux' : 'Games';
+    var word = lang === 'fr' ? 'JEUX' : 'GAMES', html = '';
+    for (var i = 0; i < word.length; i++) html += '<span class="c' + (i + 1) + '">' + word.charAt(i) + '</span>';
+    document.getElementById('pageTitle').innerHTML = html;
+    var names = document.querySelectorAll('.name[data-fr]');
+    for (var j = 0; j < names.length; j++) {
+      var el = names[j];
+      if (!el.getAttribute('data-en')) el.setAttribute('data-en', el.textContent);
+      el.textContent = el.getAttribute(lang === 'fr' ? 'data-fr' : 'data-en');
+    }
+    var tiles = document.querySelectorAll('.tile[data-fr-label]');
+    for (var k = 0; k < tiles.length; k++) {
+      var t = tiles[k];
+      if (!t.getAttribute('data-en-label')) t.setAttribute('data-en-label', t.getAttribute('aria-label'));
+      t.setAttribute('aria-label', t.getAttribute(lang === 'fr' ? 'data-fr-label' : 'data-en-label'));
+    }
+    btn.textContent = lang === 'fr' ? 'English' : 'Fran\u00e7ais';   // the button names the other language
+  }
+  btn.addEventListener('click', function () {
+    lang = lang === 'fr' ? 'en' : 'fr';
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    show();
+  });
+  show();
+})();
 (function () {
   'use strict';
   if ('serviceWorker' in navigator) {

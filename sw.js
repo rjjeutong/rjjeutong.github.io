@@ -3,7 +3,7 @@
  * files and leaves every game folder alone. */
 'use strict';
 
-var CACHE_NAME = 'games-home-v7';
+var CACHE_NAME = 'games-home-v8';
 var ASSETS = [
   '/',
   '/index.html',
