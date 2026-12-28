@@ -38,7 +38,7 @@
 'use strict';
 // Reads stats/<game>/<UTC day>/<key> = count, written by pghCount() in each game.
 var DB='https://checkers-online-351e3-default-rtdb.firebaseio.com/stats.json';
-var GAMES={draughts:'Draughts',ludo:'Ludo',fapfap:'Fap Fap',pick2:'Pick 2'};
+var GAMES={draughts:'Draughts',ludo:'Ludo',fapfap:'Fap Fap',pick2:'Pick 2',solitaire:'Solitaire'};
 var LABEL={
   start_ai:'Started vs computer',start_friend:'Started vs friend (same phone)',start_online:'Started online',
   end_friend:'Finished vs friend',end_online:'Finished online',
@@ -48,7 +48,7 @@ var LABEL={
   ai9_win:'Beat Unreal',ai9_loss:'Lost to Unreal',ai9_draw:'Drew with Unreal',
   start_local:'Started on one device',end_local:'Finished on one device',
   start:'Started',round:'Rounds played',match_win:'Matches won by the player',match_loss:'Matches won by the computer',
-  win:'Player finished first',mid:'Player finished in the middle',loss:'Player finished last (or lost)'
+  win:'Player finished first',mid:'Player finished in the middle',loss:'Player finished last (or lost)',solved:'Solved'
 };
 var data=null, days=7;
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
